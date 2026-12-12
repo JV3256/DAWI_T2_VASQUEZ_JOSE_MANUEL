@@ -1,0 +1,35 @@
+<html>
+<head>
+<title>LibroRepository.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.ln { color: #4b5059; font-weight: normal; font-style: normal; }
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+LibroRepository.java</font>
+</center></td></tr></table>
+<pre><a name="l1"><span class="ln">1    </span></a>    <span class="s1">package </span><span class="s0">pe</span><span class="s2">.</span><span class="s0">edu</span><span class="s2">.</span><span class="s0">cibertec</span><span class="s2">.</span><span class="s0">biblioteca</span><span class="s2">;</span>
+<a name="l2"><span class="ln">2    </span></a>
+<a name="l3"><span class="ln">3    </span></a>    <span class="s1">import </span><span class="s0">java</span><span class="s2">.</span><span class="s0">util</span><span class="s2">.</span><span class="s0">Optional</span><span class="s2">;</span>
+<a name="l4"><span class="ln">4    </span></a>    <span class="s1">import </span><span class="s0">org</span><span class="s2">.</span><span class="s0">springframework</span><span class="s2">.</span><span class="s0">data</span><span class="s2">.</span><span class="s0">jpa</span><span class="s2">.</span><span class="s0">repository</span><span class="s2">.*;</span>
+<a name="l5"><span class="ln">5    </span></a>    <span class="s1">import </span><span class="s0">org</span><span class="s2">.</span><span class="s0">springframework</span><span class="s2">.</span><span class="s0">data</span><span class="s2">.</span><span class="s0">repository</span><span class="s2">.</span><span class="s0">query</span><span class="s2">.</span><span class="s0">Param</span><span class="s2">;</span>
+<a name="l6"><span class="ln">6    </span></a>    <span class="s1">import </span><span class="s0">jakarta</span><span class="s2">.</span><span class="s0">persistence</span><span class="s2">.</span><span class="s0">LockModeType</span><span class="s2">;</span>
+<a name="l7"><span class="ln">7    </span></a>
+<a name="l8"><span class="ln">8    </span></a>    <span class="s1">public interface </span><span class="s0">LibroRepository </span><span class="s1">extends </span><span class="s0">JpaRepository</span><span class="s2">&lt;</span><span class="s0">Libro</span><span class="s2">, </span><span class="s0">Long</span><span class="s2">&gt; {</span>
+<a name="l9"><span class="ln">9    </span></a>        <span class="s1">boolean </span><span class="s0">existsByIsbn</span><span class="s2">(</span><span class="s0">String isbn</span><span class="s2">);</span>
+<a name="l10"><span class="ln">10   </span></a>        <span class="s1">boolean </span><span class="s0">existsByIsbnAndIdNot</span><span class="s2">(</span><span class="s0">String isbn</span><span class="s2">, </span><span class="s0">Long id</span><span class="s2">);</span>
+<a name="l11"><span class="ln">11   </span></a>        <span class="s0">@Lock</span><span class="s2">(</span><span class="s0">LockModeType</span><span class="s2">.</span><span class="s0">PESSIMISTIC_WRITE</span><span class="s2">)</span>
+<a name="l12"><span class="ln">12   </span></a>        <span class="s0">@Query</span><span class="s2">(</span><span class="s3">&quot;select l from Libro l where l.id = :id&quot;</span><span class="s2">)</span>
+<a name="l13"><span class="ln">13   </span></a>        <span class="s0">Optional</span><span class="s2">&lt;</span><span class="s0">Libro</span><span class="s2">&gt; </span><span class="s0">findByIdForUpdate</span><span class="s2">(</span><span class="s0">@Param</span><span class="s2">(</span><span class="s3">&quot;id&quot;</span><span class="s2">) </span><span class="s0">Long id</span><span class="s2">);</span>
+<a name="l14"><span class="ln">14   </span></a>    <span class="s2">}</span>
+<a name="l15"><span class="ln">15   </span></a></pre>
+</body>
+</html>
